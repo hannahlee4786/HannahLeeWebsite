@@ -1,21 +1,18 @@
 # 🎀 Hannah Lee Website
 
-A personal portfolio built with Next.js that looks and works like a macOS desktop. Each section opens as its own window, and on phones the site switches to an iOS-style home screen with full-screen apps.
+A personal portfolio built with Next.js, designed as an interactive digital scrapbook: cut-out letters, polaroids, sticky notes, stickers, and little text files, alongside the projects and experience recruiters need to see.
 
 🫧 **Live Site:** [hannahsooyeon.vercel.app](https://hannahsooyeon.vercel.app/)
 
 ## Features
 
-- **🖥️ Desktop shell**: translucent menu bar with a live clock, a light/dark toggle, and Spotlight search (⌘K). Desktop icons and a magnifying dock open every section.
-- **🪟 Real windows**: drag, focus, minimize to the dock, maximize, close, and keep several open at once. All window state lives in one reducer (`app/components/os/WindowManager.tsx`).
-- **📝 About Me (Notes)**: intro, my story, and photo snapshots.
-- **🗂️ Projects (Finder)**: icon and list views, filters, search, and project details.
-- **💼 Experience (Mail)**: roles plus the Viterbi Makers projects (Dance Cam, FIFO).
-- **⚙️ Skills (System Settings)**: tech stack, linked to the projects that use each skill.
-- **📄 Résumé (Preview)**: zoomable, printable résumé page. Set `profile.resumePdf` in `app/data.ts` to add a PDF download.
-- **💌 Contact (Mail compose)**: writes an email that opens in the visitor's own mail app.
-- **📱 Mobile**: iOS-style home screen, welcome widget, and full-screen apps.
-- **♿ Accessible**: keyboard navigation, visible focus, reduced-motion support.
+- **✂️ Hero**: my name in hand-made ransom-note letters (hover to lift them, click to flip them), plus a draggable polaroid, a sticky note and stickers, and quick links to GitHub, LinkedIn, email and my résumé.
+- **🧸 Projects**: an editorial layout where every project has its own paper color, title sign and sticker. Hover a project to pull out a second photo. Each one lists key contributions and tech, plus a "read the full story" file you can expand.
+- **📝 About me**: my story on lined paper, a pile of draggable polaroids, expandable `.txt` files (`currently.txt`, `interests.txt`…), and a sticker sheet you can peel, rearrange and reset.
+- **🎟️ Experience**: dates on ticket stubs, scannable bullet points, my Viterbi Makers projects, and a "toolbox" of wax-seal tech stamps.
+- **📄 Résumé**: a printable résumé sheet built from the same data. Set `profile.resumePdf` in `app/data.ts` to add a PDF download.
+- **🐹 Easter egg**: say hi to the pixel capybara in the corner.
+- **♿ Accessible and responsive**: works on desktop, tablet and phone, with keyboard support and reduced-motion support. Dragging is a mouse-only bonus, so nothing important depends on it.
 
 All content lives in `app/data.ts`.
 
