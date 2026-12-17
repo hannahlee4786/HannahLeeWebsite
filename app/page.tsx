@@ -1,7 +1,5 @@
-"use client";
-
-import Corkboard from "./components/Corkboard";
+import { Desktop } from "./components/os/Desktop";
 
 export default function Home() {
-  return <Corkboard />;
+  return <Desktop />;
 }

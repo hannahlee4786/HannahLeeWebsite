@@ -1,0 +1,141 @@
+// Small inline SVG glyphs (SF Symbols-ish line icons). All decorative: aria-hidden.
+
+type P = { size?: number };
+
+const Stroke = ({ size = 16, children }: P & { children: React.ReactNode }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {children}
+  </svg>
+);
+
+export const GitHubIcon = ({ size = 16 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+  </svg>
+);
+
+export const LinkedInIcon = ({ size = 16 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+  </svg>
+);
+
+export const MailIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-10 6L2 7" />
+  </Stroke>
+);
+
+export const ArrowIcon = ({ size = 12 }: P) => (
+  <Stroke size={size}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Stroke>
+);
+
+export const SearchIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </Stroke>
+);
+
+export const SunIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Stroke>
+);
+
+export const MoonIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+  </Stroke>
+);
+
+export const ChevronLeftIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="m15 18-6-6 6-6" />
+  </Stroke>
+);
+
+export const ChevronRightIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="m9 18 6-6-6-6" />
+  </Stroke>
+);
+
+export const PlusIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M12 5v14M5 12h14" />
+  </Stroke>
+);
+
+export const MinusIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M5 12h14" />
+  </Stroke>
+);
+
+export const PrintIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="7" rx="1" />
+  </Stroke>
+);
+
+export const DownloadIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+  </Stroke>
+);
+
+export const SendIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+  </Stroke>
+);
+
+export const CopyIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </Stroke>
+);
+
+export const CheckIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M20 6 9 17l-5-5" />
+  </Stroke>
+);
+
+export const GridIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </Stroke>
+);
+
+export const ListIcon = ({ size = 16 }: P) => (
+  <Stroke size={size}>
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+  </Stroke>
+);
+
+export const StarIcon = ({ size = 12 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" />
+  </svg>
+);
