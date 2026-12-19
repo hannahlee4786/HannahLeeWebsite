@@ -579,13 +579,17 @@ details.more {
 
 .nav-mark span {
   display: inline-block;
-  margin-left: 4px;
-  color: var(--cherry);
+  margin-left: 6px;
+  vertical-align: -2px;
   transition: transform 0.4s var(--bounce);
 }
 
+.nav-mark span img {
+  display: block;
+}
+
 .nav-mark:hover span {
-  transform: rotate(180deg) scale(1.2);
+  transform: rotate(-12deg) scale(1.15);
 }
 
 .nav-links {
@@ -1168,7 +1172,7 @@ details.more {
 
 .photo-pile {
   position: relative;
-  min-height: 660px;
+  min-height: 785px;
 }
 
 .photo-pile > .draggable {
@@ -1200,9 +1204,15 @@ details.more {
 }
 
 .pile-4 {
-  top: 230px;
+  top: 475px;
   left: 30%;
   width: 180px;
+}
+
+.pile-5 {
+  top: 475px;
+  right: 2%;
+  width: 190px;
 }
 
 .pile-strip {
@@ -1216,23 +1226,6 @@ details.more {
   width: 100%;
   height: auto;
   box-shadow: var(--shadow-paper);
-}
-
-.pile-hint {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  color: var(--cherry);
-  font-size: 18px;
-  transform: rotate(-3deg);
-}
-
-.pile-hint .arrow {
-  width: 46px;
-  transform: rotate(-100deg);
 }
 
 .files {
@@ -1311,23 +1304,10 @@ details.more {
 
 .txt-body {
   margin: 0;
-  padding: 12px 18px 16px 44px;
-  list-style: none;
+  padding: 12px 18px 16px 28px;
   font-size: 14.5px;
   line-height: 1.55;
   animation: unfold 0.25s var(--ease);
-}
-
-.txt-body li {
-  position: relative;
-  margin: 6px 0;
-}
-
-.txt-body li::before {
-  content: "-";
-  position: absolute;
-  left: -16px;
-  color: var(--ink-3);
 }
 
 .sticker-sheet {
@@ -1486,9 +1466,23 @@ details.more {
   font-size: 13.5px;
 }
 
+.job-photos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 22px 26px;
+  margin-top: 26px;
+}
+
+.job-polaroid {
+  width: 200px;
+  margin: 0;
+  rotate: -4deg;
+}
+
 .job-photo {
   width: min(460px, 100%);
-  margin: 26px 0 0;
+  margin: 0;
   padding: 10px;
   background: var(--card);
   box-shadow: var(--shadow-paper);
@@ -1558,7 +1552,7 @@ details.more {
 }
 
 .toolbox {
-  margin-top: clamp(72px, 10vw, 120px);
+  padding-top: 0;
 }
 
 .stamps {
@@ -1691,7 +1685,6 @@ details.more {
 
 .companion-btn img {
   display: block;
-  image-rendering: pixelated;
   filter: drop-shadow(0 3px 2px rgba(40, 30, 20, 0.2));
 }
 
@@ -2015,12 +2008,8 @@ details.more {
     width: 58%;
   }
 
-  .pile-hint {
-    display: none;
-  }
-
   .companion-btn img {
-    width: 34px;
+    width: 46px;
     height: auto;
   }
 

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { notes, photos, photoStrip } from "../data";
-import { Arrow, Tape } from "./Doodles";
+import { Tape } from "./Doodles";
 import { Draggable } from "./Draggable";
 import { Reveal } from "./Reveal";
 import { StickerSheet } from "./StickerSheet";
 
-const PHOTO_TILTS = [-5, 4, -2, 6, -7];
+const PHOTO_TILTS = [-5, 4, -2, 6, -7, 5];
 
 /** A tiny text file that unfolds when clicked (native <details>, so it works without JS). */
-function TextFile({ file, lines, open = false }: { file: string; lines: string[]; open?: boolean }) {
+function TextFile({ file, text, open = false }: { file: string; text: string; open?: boolean }) {
   return (
     <details className="txt" open={open}>
       <summary>
@@ -17,11 +17,7 @@ function TextFile({ file, lines, open = false }: { file: string; lines: string[]
         </span>
         <span className="type">{file}</span>
       </summary>
-      <ul className="txt-body type">
-        {lines.map((l) => (
-          <li key={l}>{l}</li>
-        ))}
-      </ul>
+      <p className="txt-body type">{text}</p>
     </details>
   );
 }
@@ -43,7 +39,7 @@ export function About() {
           <Reveal className="files">
             <p className="files-label hand">open a file ↓</p>
             {notes.map((n, i) => (
-              <TextFile key={n.file} file={n.file} lines={n.lines} open={i === 0} />
+              <TextFile key={n.file} file={n.file} text={n.text} open={i === 0} />
             ))}
           </Reveal>
           <Reveal delay={120}>
@@ -64,10 +60,6 @@ export function About() {
           <Draggable className="strip pile-strip" rotate={8}>
             <Image src={photoStrip.src} alt={photoStrip.alt} width={110} height={330} draggable={false} />
           </Draggable>
-          <p className="annotation hand pile-hint" aria-hidden="true">
-            <Arrow shape="swoopRight" />
-            go ahead, rearrange them
-          </p>
         </div>
       </div>
     </section>

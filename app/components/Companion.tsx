@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const LINES = [
-  "hi! i'm capy :)",
+  "woof! i'm lenny :)",
   "psst… the polaroids are draggable",
   "the stickers peel, too",
   "have you opened the .txt files?",
   "you found the easter egg ✿",
 ];
 
-/** A tiny pixel capybara (from the original site) that hops and chats when clicked. */
+/** Lenny, a tiny plush puppy that hops and chats when clicked. */
 export function Companion() {
   const [line, setLine] = useState<string | null>(null);
   const [hop, setHop] = useState(false);
@@ -57,7 +57,7 @@ export function Companion() {
       <button
         type="button"
         className={`companion-btn ${hop ? "is-hopping" : ""}`}
-        aria-label="Capybara companion: say hi"
+        aria-label="Lenny the puppy: say hi"
         onClick={() => {
           const n = clicks.current++;
           say(LINES[Math.min(n, LINES.length - 1)]);
@@ -66,7 +66,7 @@ export function Companion() {
         }}
         onAnimationEnd={() => setHop(false)}
       >
-        <Image src="/images/experiences/capybara.png" alt="" width={44} height={59} />
+        <Image src="/images/projects/lenny.png" alt="" width={60} height={53} />
       </button>
     </div>
   );

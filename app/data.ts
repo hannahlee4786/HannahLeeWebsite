@@ -37,10 +37,11 @@ export type Photo = { src: string; alt: string; caption: string };
 /** Polaroids for the About scrapbook. Captions are from the original site. */
 export const photos: Photo[] = [
   { src: "/images/aboutMe/moma2.jpg", caption: "@sfmoma", alt: "Hannah at SFMOMA" },
-  { src: "/images/aboutMe/ocean.JPG", caption: "@rockaway beach", alt: "Hannah with an ocean view" },
+  { src: "/images/aboutMe/birthday.jpg", caption: "birthdayyy", alt: "Hannah with a strawberry cake at a birthday dinner" },
   { src: "/images/aboutMe/fair.jpg", caption: "@alameda fair", alt: "Hannah at the Alameda fair" },
-  { src: "/images/aboutMe/mango-shaved-ice.png", caption: "mangooo", alt: "Mango shaved ice with Jellycats" },
-  { src: "/images/aboutMe/baby.jpg", caption: "golden gate, way back", alt: "Hannah as a baby with her parents at the Golden Gate Bridge" },
+  { src: "/images/aboutMe/friend.JPG", caption: "fight on!!", alt: "Hannah and a friend in USC sweatshirts at a football game" },
+  { src: "/images/aboutMe/baby.jpg", caption: "@golden gate bridge", alt: "Hannah as a baby with her parents at the Golden Gate Bridge" },
+  { src: "/images/aboutMe/scope-eboard.JPG", caption: "f26 scope eboard", alt: "The SCOPE executive board making heart hands at sunset" },
 ];
 
 export const photoStrip = { src: "/images/aboutMe/photo-strip.jpg", alt: "Photo strip with a friend" };
@@ -53,7 +54,7 @@ export const stickers: { src: string; label: string }[] = [
   { src: "/images/aboutMe/sonny-angels.png", label: "2 sonny angels" },
   { src: "/images/aboutMe/sf.png", label: "i ♥ sf" },
   { src: "/images/aboutMe/warriors-wax.png", label: "golden state warriors" },
-  { src: "/images/aboutMe/cotton-candy.png", label: "cotton candy soda" },
+  { src: "/images/projects/toy.png", label: "cute dog" },
   { src: "/images/aboutMe/calico-critter.png", label: "calico critter keychain" },
   { src: "/images/aboutMe/usc-logo.png", label: "usc felt logo" },
   { src: "/images/aboutMe/cake.png", label: "cake slice" },
@@ -61,36 +62,21 @@ export const stickers: { src: string; label: string }[] = [
   { src: "/images/aboutMe/balloon.png", label: "flower balloon" },
 ];
 
-/** Tiny "files" in the About section: only facts from the original site. */
-export const notes: { file: string; lines: string[] }[] = [
+/** Tiny "files" in the About section, each a short paragraph. */
+export const notes: { file: string; text: string }[] = [
   {
     file: "currently.txt",
-    lines: [
-      "studying computer science @ usc",
-      "software engineer + project manager @ usc viterbi makers",
-      "director of events @ usc scope",
-    ],
+    text: "hi! i'm hannah lee, an undergraduate studying computer science at the university of southern california. i am currently a software engineer + project manager @ usc viterbi makers and the director of events @ usc scope!",
   },
   {
     file: "origin-story.txt",
-    lines: [
-      "growing up: math puzzles and countless hours solving rubik’s cubes",
-      "junior year of high school: discovered computer science through ap computer science a",
-      "columbia university’s pre-college program: explored programming beyond the classroom",
-      "→ hooked on coding and bringing ideas to life ever since!",
-    ],
+    text: "i've loved solving problems from a young age, whether it was working through math puzzles or spending hours figuring out how to solve a rubik’s cube. that curiosity eventually led me to computer science in high school, when ap computer science a and columbia university's pre-college program introduced me to the world of programming. since then, i’ve continued exploring software development through coursework, personal projects, and hands-on experiences, finding joy in bringing ideas to life through code.",
   },
   {
     file: "interests.txt",
-    lines: [
-      "born and raised in the bay area",
-      "always on the lookout for new cafés and restaurants (to add to my beli!)",
-      "art museum enthusiast: especially sfmoma and the legion of honor",
-      "grew up exploring art with my mom, developing a love for creativity and design",
-      "→ carrying that appreciation for creativity into the things i build today!",
-    ],
+    text: "outside of tech, i’m a bay area native who loves discovering new cafés and restaurants (to add to my beli!) and visiting art museums, especially sfmoma and the legion of honor. my mom introduced me to art at a young age, and that appreciation for creativity and design has stayed with me ever since, shaping how i see the world and approach the things i build.",
   },
-]
+];
 
 /** Wax-seal stamps for the tech stack (assets from the original site). */
 export const stamps: { label: string; src: string }[] = [
@@ -165,6 +151,9 @@ export type Experience = {
   paragraphs: string[];
   image?: string;
   imageAlt?: string;
+  imageCaption?: string;
+  /** Extra polaroid shown beside the main photo. */
+  polaroid?: { src: string; alt: string; caption: string };
   projects: SubProject[];
   /** Condensed bullet points (from the paragraphs above) for the Résumé window. */
   resume: string[];
@@ -182,16 +171,16 @@ export const experience: Experience[] = [
     ticket: "/images/experiences/blue-ticket.png",
     summary: "Backend microservices and REST APIs for a family-focused learning app.",
     paragraphs: [
-      "Last fall, I had the opportunity to work as a Software Engineer Intern at Bright Start Ed-Tech (illoominate), where I contributed to the backend of a mobile application designed to strengthen parent-child relationships through educational activities and personalized learning experiences.",
-      "I built and deployed scalable backend microservices using TypeScript and AWS, designed RESTful APIs to power the mobile application, and collaborated closely with a five-engineer team to ship reliable, production-ready features. Working on a product built to support families showed me how thoughtful technology can create meaningful everyday experiences and reinforced my passion for developing software that puts people first.",
+      "bright start ed-tech is the company behind illoominate, a subscription-based mobile app for parents. it brings together parent-child activities, daily affirmations, and a library of articles, videos, podcasts, and webinars, along with a private journal and a community where parents can connect.",
+      "as a software engineer intern on a five-engineer team, i worked on the backend for the journal and community features. i built the journal service from api design through deployment, giving parents a private place to write and revisit their entries. i also developed the community service, which covers posts, comments, messaging, and reporting, and checks that a user has an active subscription before letting them in.",
     ],
     projects: [],
     resume: [
-      "Built and deployed scalable backend microservices using TypeScript and AWS",
-      "Designed RESTful APIs powering a mobile app that strengthens parent-child relationships through educational activities",
-      "Collaborated closely with a five-engineer team to ship reliable, production-ready features",
+      "built and deployed a serverless journal microservice in typescript on aws lambda, api gateway, and dynamodb, with five rest endpoints for creating, reading, updating, and deleting entries",
+      "secured the journal api with amazon cognito jwt authentication, so parents can only access their own entries",
+      "developed a subscription-gated community microservice for posts, comments, and messaging, using a single-table dynamodb design and amazon ses email alerts for reported posts",
     ],
-    tags: ["TypeScript", "AWS"],
+    tags: ["TypeScript", "Node.js", "AWS Lambda", "API Gateway", "DynamoDB", "Cognito"],
   },
   {
     id: "makers",
@@ -203,11 +192,13 @@ export const experience: Experience[] = [
     ticket: "/images/experiences/orange-ticket.png",
     summary: "Mobile, computer vision, and full-stack projects with multidisciplinary teams.",
     paragraphs: [
-      "Since September 2024, I've been a Software Engineer with USC Viterbi Makers, a student engineering organization where multidisciplinary teams collaborate to build innovative projects that combine software, hardware, and embedded systems. Over the past two years, I've worked on projects spanning mobile development, computer vision, AI, embedded systems, and full-stack applications while collaborating closely with students from a variety of engineering disciplines.",
-      "These experiences have strengthened both my technical and teamwork skills, and beginning in the 2026-2027 academic year, I'll be serving as a Project Manager, where I'll mentor fellow engineers and help guide projects from concept to completion.",
+      "since september 2024, i've been a software engineer with usc viterbi makers, a student engineering organization where multidisciplinary teams collaborate to build innovative projects that combine software, hardware, and embedded systems. over the past two years, i've worked on projects spanning mobile development, computer vision, ai, embedded systems, and full-stack applications while collaborating closely with students from a variety of engineering disciplines.",
+      "these experiences have strengthened both my technical and teamwork skills, and beginning in the 2026-2027 academic year, i'll be serving as a project manager, where i’ll be leading fellow engineers and help guide projects from concept to completion.",
     ],
     image: "/images/experiences/makers.JPG",
     imageAlt: "USC Viterbi Makers team",
+    imageCaption: "spring showcase!!",
+    polaroid: { src: "/images/experiences/fifo-fam.JPG", alt: "The FIFO team in matching pink shirts", caption: "fifo fam" },
     projects: [
       {
         name: "Dance Cam",
@@ -245,11 +236,12 @@ export const experience: Experience[] = [
       },
     ],
     resume: [
-      "Project Manager starting 2026–27: mentoring fellow engineers and guiding projects from concept to completion",
-      "Dance Cam (Sept 2024 – April 2025): built an iOS app in Swift/SwiftUI with MediaPipe Pose Landmarker and AVCam, featuring recording countdowns, custom music, and configurable multi-person pose tracking, synced with low latency to a Raspberry Pi-controlled robot",
-      "FIFO (Sept 2025 – May 2026): built Firebase Authentication, a barcode scanner that saves items to Firestore, and deep linking into a Unity streak game in React Native; integrated the ML pipeline via ngrok for real-time inventory sync",
+      "project manager and software engineer to build multidisciplinary projects from concept to completion",
+      "CP3AI - automated cup pong system (sept 2026 – present): building the software for an automated cup pong table: a swiftui app with firebase and google sign-in, a python game engine with a* path planning for collision-free cup movement, and a websocket server connecting the app, computer vision, and gantry",
+      "FIFO - smart fridge system (sept 2025 – may 2026): built features for a react native fridge inventory app, including firebase authentication, a barcode scanner that saves items to firestore, deep linking into a unity streak game, and a websocket connection over ngrok that removes items detected by the ml pipeline",
+      "DanceCam - iOS dance camera + robot (sept 2024 – apr 2025): developed an ios app in swift/swiftui for a robot that follows dancers as it films, adding multi-person pose tracking with mediapipe, recording countdowns, and custom music import",
     ],
-    tags: ["Swift", "SwiftUI", "React Native", "TypeScript", "Firebase", "Raspberry Pi"],
+    tags: ["Swift", "SwiftUI", "Python", "TypeScript", "React Native", "Firebase", "WebSockets", "MediaPipe"],
   },
 ];
 

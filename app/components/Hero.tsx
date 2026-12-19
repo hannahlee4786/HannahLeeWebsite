@@ -97,7 +97,7 @@ export function Hero() {
         </Draggable>
 
         <p className="annotation hand hero-hint" aria-hidden="true">
-          <span className="hint-mouse">psst! you can drag stuff around</span>
+          <span className="hint-mouse">try dragging stuff around!</span>
           <span className="hint-touch">psst! tap around, things are interactive</span>
           <Arrow shape="curlLeft" />
         </p>

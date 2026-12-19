@@ -11,7 +11,7 @@ A personal portfolio built with Next.js, designed as an interactive digital scra
 - **📝 About me**: my story on lined paper, a pile of draggable polaroids, expandable `.txt` files (`currently.txt`, `interests.txt`…), and a sticker sheet you can peel, rearrange and reset.
 - **🎟️ Experience**: dates on ticket stubs, scannable bullet points, my Viterbi Makers projects, and a "toolbox" of wax-seal tech stamps.
 - **📄 Résumé**: a printable résumé sheet built from the same data. Set `profile.resumePdf` in `app/data.ts` to add a PDF download.
-- **🐹 Easter egg**: say hi to the pixel capybara in the corner.
+- **🐶 Easter egg**: say hi to Lenny the puppy in the corner.
 - **♿ Accessible and responsive**: works on desktop, tablet and phone, with keyboard support and reduced-motion support. Dragging is a mouse-only bonus, so nothing important depends on it.
 
 All content lives in `app/data.ts`.

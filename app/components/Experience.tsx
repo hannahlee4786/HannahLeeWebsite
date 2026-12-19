@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { experience, letterSets, projects, stack, stamps } from "../data";
+import { experience, letterSets, projects } from "../data";
 import { ArrowIcon } from "./Icons";
 import { Letters } from "./Letters";
 import { Reveal } from "./Reveal";
@@ -15,8 +15,6 @@ function Ticket({ src, children }: { src: string; children: React.ReactNode }) {
 }
 
 export function Experience() {
-  const testing = stack.find((s) => s.label === "Testing")?.items ?? [];
-
   return (
     <section id="experience" className="section experience" aria-labelledby="exp-title">
       <header className="section-head">
@@ -64,12 +62,25 @@ export function Experience() {
                 </div>
               </details>
 
-              {e.image && (
-                <figure className="job-photo">
-                  <span className="job-photo-img">
-                    <Image src={e.image} alt={e.imageAlt ?? ""} fill sizes="(max-width: 767px) 90vw, 420px" />
-                  </span>
-                </figure>
+              {(e.image || e.polaroid) && (
+                <div className="job-photos">
+                  {e.image && (
+                    <figure className="job-photo">
+                      <span className="job-photo-img">
+                        <Image src={e.image} alt={e.imageAlt ?? ""} fill sizes="(max-width: 767px) 90vw, 420px" />
+                      </span>
+                      {e.imageCaption && <figcaption className="polaroid-caption hand">{e.imageCaption}</figcaption>}
+                    </figure>
+                  )}
+                  {e.polaroid && (
+                    <figure className="polaroid job-polaroid">
+                      <span className="polaroid-img">
+                        <Image src={e.polaroid.src} alt={e.polaroid.alt} fill sizes="200px" />
+                      </span>
+                      <figcaption className="polaroid-caption hand">{e.polaroid.caption}</figcaption>
+                    </figure>
+                  )}
+                </div>
               )}
 
               {e.projects.length > 0 && (
@@ -112,24 +123,6 @@ export function Experience() {
         ))}
       </ol>
 
-      <Reveal as="section" className="toolbox" aria-labelledby="toolbox-title">
-        <h3 id="toolbox-title" className="display-heading small">
-          the <em>toolbox</em>
-        </h3>
-        <ul className="stamps">
-          {stamps.map((s, i) => (
-            <li key={s.label} className="stamp-item" style={{ "--i": i } as React.CSSProperties}>
-              <span className="stamp-img">
-                <Image src={s.src} alt="" fill sizes="80px" />
-              </span>
-              <span className="stamp-label type">{s.label}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="type also">
-          <span className="muted">also: </span>SQL · {testing.join(" · ")}
-        </p>
-      </Reveal>
     </section>
   );
 }

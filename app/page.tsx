@@ -8,6 +8,7 @@ import { CapLinks, Hero } from "./components/Hero";
 import { Nav, NextUp } from "./components/Nav";
 import { Projects } from "./components/Projects";
 import { ResumeDialog } from "./components/Resume";
+import { Toolbox } from "./components/Toolbox";
 import { Reveal } from "./components/Reveal";
 
 export default function Home() {
@@ -19,12 +20,13 @@ export default function Home() {
       <Nav />
       <main id="top">
         <Hero />
-        <NextUp label="about me" href="#about" />
+        <NextUp label="about me" href="#about" plain />
         <About />
         <NextUp label="experience" href="#experience" />
         <Experience />
         <NextUp label="projects" href="#work" />
         <Projects />
+        <Toolbox />
 
         <Reveal as="section" className="section contact" id="contact" aria-labelledby="contact-title">
           <Image className="contact-heart" src="/images/aboutMe/heart.png" alt="" width={96} height={96} />
