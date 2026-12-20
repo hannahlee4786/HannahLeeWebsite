@@ -1,0 +1,124 @@
+import Image from "next/image";
+import { experience, letterSets, projects } from "../data";
+import { ArrowIcon } from "./Icons";
+import { Letters } from "./Letters";
+import { Reveal } from "./Reveal";
+
+/** Dates printed on a ticket stub (the stubs are from the original site). */
+function Ticket({ src, children }: { src: string; children: React.ReactNode }) {
+  return (
+    <span className="ticket">
+      <Image src={src} alt="" fill sizes="180px" />
+      <span className="ticket-text type">{children}</span>
+    </span>
+  );
+}
+
+export function Experience() {
+  return (
+    <section id="experience" className="section experience" aria-labelledby="exp-title">
+      <header className="section-head">
+        <h2 id="exp-title" className="letters-heading">
+          <span className="sr-only">Experience</span>
+          <Letters set={letterSets.experience} height={52} variant="bead" />
+        </h2>
+        <p className="annotation hand section-note" aria-hidden="true">
+          where i&apos;ve worked + what i shipped
+        </p>
+      </header>
+
+      <ol className="jobs">
+        {experience.map((e, i) => (
+          <Reveal as="li" key={e.id} className="job" delay={i * 80}>
+            <div className="job-side">
+              <Ticket src={e.ticket}>{e.dates}</Ticket>
+              <Image className="job-logo" src={e.logo} alt={`${e.org} logo`} width={64} height={64} />
+            </div>
+
+            <div className="job-main">
+              <h3 className="job-role">{e.role}</h3>
+              <a className="ink-link job-org" href={e.url} target="_blank" rel="noopener noreferrer">
+                {e.org} <ArrowIcon size={11} />
+                <span className="sr-only">(opens in new tab)</span>
+              </a>
+              <ul className="job-points">
+                {e.bullets.map((b) => (
+                  <li key={b.slice(0, 24)}>{b}</li>
+                ))}
+              </ul>
+              <p className="type job-tools">
+                <span className="muted">tools </span>
+                {e.tags.join(" · ")}
+              </p>
+
+              <details className="more">
+                <summary>
+                  <span className="type">in-my-own-words.txt</span>
+                </summary>
+                <div className="more-body">
+                  {e.paragraphs.map((p) => (
+                    <p key={p.slice(0, 24)}>{p}</p>
+                  ))}
+                </div>
+              </details>
+
+              {(e.image || e.polaroid) && (
+                <div className="job-photos">
+                  {e.image && (
+                    <figure className="job-photo">
+                      <span className="job-photo-img">
+                        <Image src={e.image} alt={e.imageAlt ?? ""} fill sizes="(max-width: 767px) 90vw, 420px" />
+                      </span>
+                      {e.imageCaption && <figcaption className="polaroid-caption hand">{e.imageCaption}</figcaption>}
+                    </figure>
+                  )}
+                  {e.polaroid && (
+                    <figure className="polaroid job-polaroid">
+                      <span className="polaroid-img">
+                        <Image src={e.polaroid.src} alt={e.polaroid.alt} fill sizes="200px" />
+                      </span>
+                      <figcaption className="polaroid-caption hand">{e.polaroid.caption}</figcaption>
+                    </figure>
+                  )}
+                </div>
+              )}
+
+              {e.projects.length > 0 && (
+                <div className="subs">
+                  {e.projects.map((sp) => (
+                    <article key={sp.name} className="sub" aria-labelledby={`sub-${sp.name}`}>
+                      {sp.image && (
+                        <span className="sub-photo" style={sp.imageRatio ? { aspectRatio: sp.imageRatio } : undefined}>
+                          <Image src={sp.image} alt={sp.imageAlt ?? sp.name} fill sizes="160px" />
+                        </span>
+                      )}
+                      <div>
+                        <h4 id={`sub-${sp.name}`}>
+                          {sp.name} <span className="type muted">{sp.dates}</span>
+                        </h4>
+                        <p className="sub-links">
+                          {projects.some((p) => p.title === sp.name) && (
+                            <a className="ink-link" href={`#project-${projects.find((p) => p.title === sp.name)!.id}`}>
+                              view project ↓
+                            </a>
+                          )}
+                          {sp.links.map((l) => (
+                            <a key={l.href} className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                              {l.label.toLowerCase()} <ArrowIcon size={10} />
+                              <span className="sr-only">: {sp.name} (opens in new tab)</span>
+                            </a>
+                          ))}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+
+    </section>
+  );
+}

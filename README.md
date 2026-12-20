@@ -1,25 +1,19 @@
 # 🎀 Hannah Lee Website
 
-A modern personal portfolio website built with Next.js to showcase my software engineering projects, technical skills, and experience. Inspired by Pinterest scrapbook and corkboard aesthetics, the site combines handcrafted visuals, playful interactions, and responsive design to create a portfolio that reflects both my personality and my work.
+A personal portfolio built with Next.js, designed as an interactive digital scrapbook: cut-out letters, polaroids, sticky notes, stickers, and little text files, alongside the projects and experience recruiters need to see.
 
 🫧 **Live Site:** [hannahsooyeon.vercel.app](https://hannahsooyeon.vercel.app/)
 
 ## Features
 
-- **📌 Scrapbook-Inspired Design**
-  - Features a custom scrapbook-inspired interface with layered textures, decorative elements, and a Pinterest-inspired corkboard aesthetic.
+- **✂️ Hero**: my name in hand-made ransom-note letters (hover to lift them, click to flip them), plus a draggable polaroid, a sticky note and stickers, and quick links to GitHub, LinkedIn and email.
+- **🧸 Projects**: an editorial layout where every project has its own paper color, title sign and sticker. Hover a project to pull out a second photo. Each one lists key contributions and tech, plus a "read the full story" file you can expand.
+- **📝 About me**: my story on lined paper, a pile of draggable polaroids, expandable `.txt` files (`currently.txt`, `interests.txt`…), and a sticker sheet you can peel, rearrange and reset.
+- **🎟️ Experience**: dates on ticket stubs, scannable bullet points, my Viterbi Makers projects, and a "toolbox" of wax-seal tech stamps.
+- **🐶 Easter egg**: say hi to Lenny the puppy in the corner.
+- **♿ Accessible and responsive**: works on desktop, tablet and phone, with keyboard support and reduced-motion support. Dragging is a mouse-only bonus, so nothing important depends on it.
 
-- **🧸 Project Showcase**
-  - Browse featured software engineering and projects with descriptions, technologies used, and links to source code or live demos.
-
-- **👩🏻‍💻 About Me**
-  - Learn more about my background, experience, technical interests, and career journey in software engineering.
-
-- **💿 Skills & Technologies**
-  - Displays the programming languages, frameworks, tools, and technologies I use across web, mobile, and software development.
-
-- **💌 Contact**
-  - Easily connect through email, GitHub, or LinkedIn directly from the portfolio.
+All content lives in `app/data.ts`.
 
 ## Prerequisites
 
@@ -70,6 +64,5 @@ http://localhost:3000
 - **React** — Component-based frontend library
 - **TypeScript** — Type-safe JavaScript development
 - **HTML** — Semantic page structure and content
-- **CSS** — Custom styling, layouts, and responsive design
-- **Framer Motion** — Smooth animations and page transitions
+- **CSS** — Custom styling, container queries, and CSS animations (no animation libraries)
 - **Vercel** — Deployment and hosting platform
