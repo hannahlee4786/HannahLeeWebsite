@@ -1,11 +1,9 @@
 import Image from "next/image";
-import { stack, stamps } from "../data";
+import { stamps } from "../data";
 import { Reveal } from "./Reveal";
 
 /** Wax-seal stamps for the tech stack, shown after the Projects section. */
 export function Toolbox() {
-  const testing = stack.find((s) => s.label === "Testing")?.items ?? [];
-
   return (
     <Reveal as="section" id="toolbox" className="section toolbox" aria-labelledby="toolbox-title">
       <h3 id="toolbox-title" className="display-heading small">
@@ -21,9 +19,6 @@ export function Toolbox() {
           </li>
         ))}
       </ul>
-      <p className="type also">
-        <span className="muted">also: </span>SQL · {testing.join(" · ")}
-      </p>
     </Reveal>
   );
 }

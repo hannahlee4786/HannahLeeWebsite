@@ -25,7 +25,7 @@ const typewriter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hannah Lee · software engineer",
+  title: "hannah lee",
   description:
     "Hannah Lee: USC Computer Science student (Psychology minor) from the Bay Area building mobile apps and full-stack web platforms.",
 };

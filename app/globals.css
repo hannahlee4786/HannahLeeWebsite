@@ -944,7 +944,15 @@ details.more {
   inset: 9% 10% 13%;
 }
 
-.pv-shot img {
+.pv-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pv-shot img,
+.pv-shot video {
   object-fit: contain;
   filter: drop-shadow(0 12px 18px rgba(40, 30, 20, 0.22));
 }
@@ -963,6 +971,22 @@ details.more {
   left: auto;
   right: -5%;
   transform: rotate(3deg);
+}
+
+#project-mindlog .pv-sign {
+  translate: 0 20px;
+}
+
+#project-moodify .pv-sign {
+  translate: 0 50px;
+}
+
+#project-mealshare .pv-sign {
+  translate: 0 20px;
+}
+
+#project-esports .pv-sign {
+  width: 54%;
 }
 
 .pv-sign img {
@@ -984,6 +1008,11 @@ details.more {
   right: auto;
   left: -4px;
   transform: rotate(-12deg);
+}
+
+#project-esports .pv-sticker {
+  width: clamp(80px, 10vw, 116px);
+  translate: 0 -50px;
 }
 
 .pv-sticker img {
@@ -1014,7 +1043,10 @@ details.more {
   margin: 0;
   padding: 8px 8px 4px;
   transform: rotate(7deg) translate(-25%, 0);
-  transition: transform 0.5s var(--bounce);
+  /* Drops back behind the paper right away when the hover ends. */
+  transition:
+    transform 0.5s var(--bounce),
+    z-index 0s;
 }
 
 .project-grid[data-flip] .pv-peek {
@@ -1023,9 +1055,14 @@ details.more {
   transform: rotate(-7deg) translate(25%, 0);
 }
 
+/* Once pulled out, the photo comes up over the paper so it shows in full. */
 .project-grid:hover .pv-peek,
 .project-grid:focus-within .pv-peek {
+  z-index: 2;
   transform: rotate(10deg) translate(46%, -10%);
+  transition:
+    transform 0.5s var(--bounce),
+    z-index 0s 0.2s;
 }
 
 .project-grid[data-flip]:hover .pv-peek,
@@ -1043,6 +1080,31 @@ details.more {
 
 .pv-peek-img img {
   object-fit: cover;
+}
+
+/* The Dance Cam vehicle photo is very tall, so its polaroid is narrower. */
+#project-dancecam .pv-peek {
+  width: 22%;
+}
+
+#project-moodify .pv-peek {
+  translate: -20px 30px;
+}
+
+#project-esports .pv-peek {
+  translate: -20px 0;
+}
+
+#project-cp3ai .pv-peek {
+  translate: 15px 0;
+}
+
+#project-website .pv-peek {
+  translate: -20px 0;
+}
+
+#project-mealshare .pv-peek {
+  translate: -30px 0;
 }
 
 .pv-peek .polaroid-caption {
@@ -1094,19 +1156,17 @@ details.more {
 }
 
 .project-blurb {
-  margin: 0 0 10px;
-  font-size: 18.5px;
-  line-height: 1.45;
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.55;
 }
 
-.project-highlights,
 .job-points {
   margin: 0 0 14px;
   padding: 0;
   list-style: none;
 }
 
-.project-highlights li,
 .job-points li {
   position: relative;
   margin: 7px 0;
@@ -1116,7 +1176,6 @@ details.more {
   line-height: 1.5;
 }
 
-.project-highlights li::before,
 .job-points li::before {
   content: "→";
   position: absolute;
@@ -1603,11 +1662,6 @@ details.more {
     opacity: 0;
     transform: scale(1.6) rotate(-10deg);
   }
-}
-
-.also {
-  margin: 0;
-  font-size: 14px;
 }
 
 /* ---------- Contact & footer ---------- */

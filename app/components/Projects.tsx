@@ -14,18 +14,24 @@ function ProjectVisual({ p, i }: { p: Project; i: number }) {
       {/* The peek photo sits behind the paper and slides out on hover/focus. */}
       {p.peek && (
         <figure className="pv-peek polaroid">
-          <span className="pv-peek-img">
+          <span className="pv-peek-img" style={p.peek.ratio ? { aspectRatio: p.peek.ratio } : undefined}>
             <Image src={p.peek.src} alt={p.peek.alt} fill sizes="200px" />
           </span>
-          <figcaption className="polaroid-caption hand">{p.peek.caption}</figcaption>
+          {p.peek.caption && <figcaption className="polaroid-caption hand">{p.peek.caption}</figcaption>}
         </figure>
       )}
       <div className="pv-paper">
-        <Tape color={TAPES[i % TAPES.length]} className="tape-corner" />
-        {p.image && (
+        <Tape color={p.tape ?? TAPES[i % TAPES.length]} className="tape-corner" />
+        {p.video ? (
           <div className="pv-shot">
-            <Image src={p.image} alt={p.imageAlt ?? p.title} fill sizes="(max-width: 767px) 90vw, 620px" />
+            <video src={p.video} autoPlay muted loop playsInline aria-label={p.imageAlt ?? p.title} />
           </div>
+        ) : (
+          p.image && (
+            <div className="pv-shot">
+              <Image src={p.image} alt={p.imageAlt ?? p.title} fill sizes="(max-width: 767px) 90vw, 620px" />
+            </div>
+          )
         )}
         {p.sign && (
           <span className="pv-sign">
@@ -43,7 +49,7 @@ function ProjectVisual({ p, i }: { p: Project; i: number }) {
 }
 
 function ProjectRow({ p, i }: { p: Project; i: number }) {
-  const meta = [p.context, p.dates, p.kind === "mobile" ? "mobile" : "web"].filter(Boolean).join(" · ");
+  const meta = [p.context, p.dates].filter(Boolean).join(" · ");
   return (
     <Reveal
       as="article"
@@ -66,36 +72,19 @@ function ProjectRow({ p, i }: { p: Project; i: number }) {
               <StarIcon /> {p.badge}
             </p>
           )}
-          <p className="project-blurb">{p.blurb}</p>
-
-          <ul className="project-highlights">
-            {p.highlights.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
+          <p className="project-blurb">{p.description}</p>
 
           <p className="project-stack type">
             <span className="muted">built with </span>
             {p.tags.join(" · ")}
           </p>
 
-          {p.icon && p.iconNote && (
+          {p.icon && (
             <p className="icon-note">
               <Image src={p.icon} alt={`${p.title} app icon`} width={44} height={44} />
-              <span className="hand">{p.iconNote}</span>
+              {p.iconNote && <span className="hand">{p.iconNote}</span>}
             </p>
           )}
-
-          <details className="more">
-            <summary>
-              <span className="type">read-the-full-story.txt</span>
-            </summary>
-            <div className="more-body">
-              {p.description.split("\n\n").map((para) => (
-                <p key={para.slice(0, 24)}>{para}</p>
-              ))}
-            </div>
-          </details>
 
           <p className="project-links">
             {p.links.map((l) => (

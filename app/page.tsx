@@ -24,7 +24,7 @@ export default function Home() {
         <About />
         <NextUp label="experience" href="#experience" />
         <Experience />
-        <NextUp label="projects" href="#work" />
+        <NextUp label="projects" href="#work" plain />
         <Projects />
         <Toolbox />
 

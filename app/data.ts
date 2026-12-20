@@ -91,10 +91,14 @@ export const stamps: { label: string; src: string }[] = [
   { label: "Spring Boot", src: "/images/projects/springboot-wax.png" },
   { label: "Firebase", src: "/images/experiences/firebase.png" },
   { label: "MongoDB", src: "/images/projects/mongodb.png" },
+  { label: "SQL", src: "/images/projects/sql-wax.png" },
   { label: "MySQL", src: "/images/projects/mysql.png" },
   { label: "AWS", src: "/images/experiences/aws-wax.png" },
   { label: "HTML", src: "/images/projects/html.png" },
   { label: "CSS", src: "/images/projects/css.png" },
+  { label: "JUnit", src: "/images/projects/junit-wax.png" },
+  { label: "Jest", src: "/images/projects/jest-wax.png" },
+  { label: "Cucumber", src: "/images/projects/cucumber-wax.png" },
 ];
 
 /** Hand-made letters from the original site, used as headings. [file, width, height] */
@@ -245,30 +249,30 @@ export const experience: Experience[] = [
   },
 ];
 
-export type ProjectKind = "mobile" | "web";
-
 export type Project = {
   id: string;
   title: string;
-  kind: ProjectKind;
   context?: string;
   badge?: string;
   dates?: string;
   blurb: string;
+  /** Short 2–3 sentence description shown on the project card. */
   description: string;
   icon?: string;
   image?: string;
+  /** Looping muted clip shown instead of `image` (described by `imageAlt`). */
+  video?: string;
   imageAlt?: string;
   tags: string[];
   links: Link[];
-  /** Short, scannable contributions (condensed from the description). */
-  highlights: string[];
   /** Paper color behind the preview: each project gets its own identity. */
   color: string;
   /** Hand-made title sign from the original site. */
   sign?: { src: string; alt: string };
-  /** Second photo that peeks out on hover. */
-  peek?: { src: string; alt: string; caption: string };
+  /** Second photo that peeks out on hover. `ratio` (CSS aspect-ratio) keeps it uncropped; defaults to 3 / 4. */
+  peek?: { src: string; alt: string; caption?: string; ratio?: string };
+  /** Tape color on the preview; defaults to cycling by position. */
+  tape?: "pink" | "butter" | "sky" | "sage" | "lilac";
   /** Decorative sticker (alt text intentionally empty). */
   sticker?: string;
   /** Handwritten note shown next to the app icon. */
@@ -279,160 +283,148 @@ export const projects: Project[] = [
   {
     id: "mindlog",
     title: "MindLog",
-    kind: "web",
     context: "AthenaHacks",
-    badge: "MLH Best Use of MongoDB Atlas",
+    badge: "MLH Best Use of MongoDB",
     blurb: "AI-powered wellness journal with contactless biometric stress sensing.",
-    description:
-      "An AI-powered wellness journal developed for AthenaHacks that combines contactless biometric stress sensing with personalized daily reflections. Using Gemini, MongoDB, Presage, Elevenlabs, and Next.js, the app transforms voice and/or text journal entries into AI-generated summaries, affirmations, gratitude lists, and music recommendations while tracking stress trends over time. Our team was awarded [MLH] Best Use of MongoDB Atlas for creating an end-to-end platform that encourages mindful reflection in a more supportive and personalized way.",
-    icon: "/images/projects/mindlog-app-icon.png",
+    description: "an ai-powered wellness journal built at athenahacks that pairs contactless biometric stress sensing with personalized daily reflections. an ios helper app uses presage to capture stress data from the phone's camera, and ngrok tunnels that data to our next.js web app, where gemini turns voice or text entries into summaries, affirmations, gratitude lists, and music recommendations while tracking stress trends over time. our team won mlh best use of mongodb!",
     image: "/images/projects/mindlog-journal.png",
     imageAlt: "MindLog journal page",
-    tags: ["Next.js", "MongoDB", "Gemini", "Presage", "ElevenLabs", "Python"],
+    tags: ["Next.js", "Swift", "SwiftUI", "MongoDB", "Gemini", "Presage", "ElevenLabs", "Python"],
     links: [
       { label: "Devpost", href: "https://devpost.com/software/mindlog-f5nx08" },
       { label: "Demo", href: "https://glyph-siesta-70918141.figma.site/" },
     ],
-    highlights: [
-      "Won MLH Best Use of MongoDB Atlas at AthenaHacks",
-      "Turns voice or text journal entries into AI summaries, affirmations, gratitude lists and music recommendations",
-      "Tracks stress trends over time with contactless biometric stress sensing",
-    ],
-    color: "#e6defa",
+    icon: "/images/projects/mindlog-app-icon.png",
+    color: "#fcdcd0",
+    tape: "pink",
     sign: { src: "/images/projects/mindlog-sign.png", alt: "MindLog sign" },
-    peek: { src: "/images/projects/mindlog-snapshot.png", alt: "MindLog snapshot", caption: "click to view ui" },
+    peek: { src: "/images/projects/mindlog-snapshot.png", alt: "MindLog snapshot", ratio: "1258 / 1166" },
     sticker: "/images/projects/yellow-flower.png",
-  },
-  {
-    id: "lebron",
-    title: "LeBron Alarm",
-    kind: "mobile",
-    context: "Club project",
-    badge: "1st Place",
-    blurb: "Social alarm app: make three basketball shots to dismiss.",
-    description:
-      "A React Native, social alarm app developed as part of a collaborative club project. Schedule alarms for yourself or send alarms to friends. Instead of the traditional snooze button, make three basketball shots to dismiss the alarm. The app also has chat experiences with LeBron James, Bronny James, and Luka Dončić. Our project was awarded 1st Place!",
-    image: "/images/projects/lebron-app.png",
-    imageAlt: "LeBron Alarm app screenshot",
-    tags: ["React Native", "JavaScript", "Firebase"],
-    links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/LebronAlarmApp" }],
-    highlights: [
-      "Awarded 1st Place for a collaborative club project",
-      "Dismiss alarms by making three basketball shots instead of hitting snooze",
-      "Send alarms to friends, plus chats with LeBron James, Bronny James and Luka Dončić",
-    ],
-    color: "#fbe6a6",
-    sign: { src: "/images/projects/lebron-alarm.png", alt: "LeBron Alarm sign" },
-    sticker: "/images/projects/eight-ball.png",
   },
   {
     id: "dancecam",
     title: "Dance Cam",
-    kind: "mobile",
     context: "Viterbi Makers",
-    dates: "Sept 2024 – April 2025",
     blurb: "iOS app pairing real-time pose tracking with a Raspberry Pi robot.",
-    description: experience[1].projects[0].paragraphs.join("\n\n"),
+    description: "an ios app for usc viterbi makers that pairs real-time computer vision with a raspberry pi-controlled robot that follows dancers as it films. i built the app in swift and swiftui with mediapipe pose tracking, recording countdowns, and custom music uploads, and helped sync it with the robot for low-latency interaction.",
     icon: "/images/projects/dance-cam-icon.jpg",
     image: "/images/experiences/dance-cam-app.png",
     imageAlt: "Dance Cam app screenshot",
     tags: ["Swift", "SwiftUI", "MediaPipe", "Raspberry Pi"],
     links: experience[1].projects[0].links,
-    highlights: [
-      "Built the iOS app in Swift and SwiftUI with MediaPipe Pose Landmarker and AVCam",
-      "Recording countdowns, custom music uploads and configurable multi-person pose tracking",
-      "Synced with a Raspberry Pi-controlled robot for low-latency, real-time interaction",
-    ],
     color: "#d5e5f6",
+    tape: "butter",
     sign: { src: "/images/projects/dance-cam.png", alt: "Dance Cam sign" },
-    peek: { src: "/images/experiences/dance-cam-vehicle.png", alt: "Dance Cam vehicle", caption: "vehicle!" },
-    sticker: "/images/experiences/dinosaur.png",
+    peek: { src: "/images/experiences/dance-cam-vehicle.png", alt: "Dance Cam vehicle", caption: "vehicle!", ratio: "318 / 914" },
     iconNote: "app icon designed by me!",
   },
   {
-    id: "moodify",
-    title: "Moodify",
-    kind: "mobile",
-    blurb: "Post a daily song with a caption and mood.",
-    description:
-      "A full-stack iOS application built with SwiftUI, Firebase, and Spotify's Web API that allows users to post a daily song alongside a caption and mood. The app features Spotify authentication, real-time cloud data storage, and music search integration, providing a seamless social experience centered around music.",
-    icon: "/images/projects/moodify-app-icon.jpg",
-    image: "/images/projects/moodify-search.png",
-    imageAlt: "Moodify search screen",
-    tags: ["SwiftUI", "Firebase", "Spotify API"],
-    links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/Moodify" }],
-    highlights: [
-      "Full-stack iOS app: post a daily song alongside a caption and mood",
-      "Spotify authentication and music search with Spotify's Web API",
-      "Real-time cloud data storage with Firebase",
-    ],
-    color: "#f8dccb",
-    sign: { src: "/images/projects/moodify-sign.png", alt: "Moodify sign" },
-    peek: { src: "/images/projects/moodify-login.jpg", alt: "Moodify login page", caption: "login page!" },
-    sticker: "/images/projects/hamster.png",
+    id: "esports",
+    title: "eSports Gameplay Tracker",
+    context: "Group Project",
+    blurb: "Computer vision pipeline for player, field, and camera tracking in football gameplay.",
+    description: "a computer vision pipeline that uses opencv to analyze nfl blitz 2000 gameplay through player, field, and camera tracking, built for a usc professor who set the requirements and gave us feedback along the way. i built the field tracking, which maps each frame onto a top-down field so player positions can be measured in yards, and helped make the player tracking more robust so each player keeps the right id across a clip.",
+    image: "/images/projects/full-pipeline.png",
+    imageAlt: "Full tracking pipeline: top-down field map, tracked players, and 3D camera view",
+    tags: ["Python", "OpenCV", "YOLO", "PyTorch", "NumPy"],
+    links: [{ label: "GitHub", href: "https://github.com/ProfessorEasley/nfl-blitz-opencv" }],
+    color: "#fbe6a6",
+    tape: "lilac",
+    sticker: "/images/experiences/dinosaur.png",
+    sign: { src: "/images/projects/esports-tracker-sign.png", alt: "eSports Gameplay Tracker sign" },
+    peek: { src: "/images/projects/field-tracking.png", alt: "Field tracking lines fitted to the yard lines", caption: "field tracking!", ratio: "1600 / 1194" },
   },
   {
     id: "fifo",
     title: "FIFO",
-    kind: "mobile",
     context: "Viterbi Makers",
-    dates: "Sept 2025 – May 2026",
     blurb: "Smart grocery inventory to reduce food waste.",
-    description: experience[1].projects[1].paragraphs.join("\n\n"),
+    description: "a smart fridge inventory system for usc viterbi makers that helps people keep track of groceries and reduce food waste. i built features for the react native app, including firebase authentication, a barcode scanner that saves items to firestore, and deep linking into a unity streak game. i also connected the app to our ml pipeline so items added to or removed from the fridge sync in real time.",
     icon: "/images/projects/fifo-app-icon.png",
     image: "/images/experiences/fifo-fridge.jpg",
     imageAlt: "FIFO smart fridge setup",
     tags: ["React Native", "TypeScript", "Firebase", "Unity"],
     links: experience[1].projects[1].links,
-    highlights: [
-      "Built Firebase Authentication and a barcode scanner that saves items to Firestore",
-      "Deep linking between the inventory app and a Unity-based streak game",
-      "Integrated the app with our ML pipeline via ngrok for real-time inventory sync",
-    ],
     color: "#f7d3df",
     sign: { src: "/images/projects/fifo-sign.png", alt: "FIFO sign" },
-    peek: { src: "/images/experiences/fifo-fam.JPG", alt: "The FIFO team", caption: "fifo fam!!" },
+    peek: { src: "/images/projects/fifo-presentation.jpg", alt: "The FIFO team presenting their project on stage", caption: "showcase!!" },
     sticker: "/images/projects/hippo.png",
+  },
+  {
+    id: "moodify",
+    title: "Moodify",
+    context: "Personal Project",
+    blurb: "Post a daily song with a caption and mood.",
+    description: "a full-stack ios app where users post a daily song along with a caption and mood, request song recommendations based on how they're feeling, and send song recommendations to their friends. built with swift, swiftui, firebase, and spotify's web api, it features spotify sign-in, music search, and real-time cloud data storage.",
+    image: "/images/projects/moodify-search.png",
+    imageAlt: "Moodify search screen",
+    tags: ["Swift", "SwiftUI", "Firebase", "Spotify API"],
+    links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/Moodify" }],
+    color: "#f8dccb",
+    sign: { src: "/images/projects/moodify-sign.png", alt: "Moodify sign" },
+    peek: { src: "/images/projects/moodify-login.jpg", alt: "Moodify login page", caption: "login page!", ratio: "1178 / 927" },
+    sticker: "/images/aboutMe/blue-flower.png",
   },
   {
     id: "mealshare",
     title: "MealShare",
-    kind: "web",
-    context: "Course project",
+    context: "Group Project",
     blurb: "Plan meals with friends: recipes, events, allergen-aware planning.",
-    description:
-      "A full-stack web application that makes planning meals with friends easier by allowing users to search for recipes, save favorites, and create events with invitations. As part of a Software Engineering group project, we implemented features such as secure authentication, recipe search, shopping list generation, allergen-aware event planning, and extensive unit and acceptance testing.",
+    description: "a full-stack web app built for a software engineering course that makes planning meals with friends easier. users can search for recipes, save favorites, generate shopping lists, and create allergen-aware events with invitations, all backed by secure authentication and extensive unit and acceptance testing.",
     image: "/images/projects/mealshare-mymeals.png",
     imageAlt: "MealShare My Meals screen",
-    tags: ["Java", "Spring Boot", "MySQL", "JUnit", "Selenium"],
+    tags: ["Java", "JavaScript", "Spring Boot", "MySQL", "JUnit", "Jest", "Cucumber"],
     links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/MealShare" }],
-    highlights: [
-      "Recipe search, favorites, and events with invitations",
-      "Shopping list generation and allergen-aware event planning",
-      "Secure authentication backed by extensive unit and acceptance testing",
-    ],
     color: "#dbe8cf",
     sign: { src: "/images/projects/mealshare-sign.png", alt: "MealShare sign" },
     peek: { src: "/images/projects/mealshare-login.png", alt: "MealShare login page", caption: "login page" },
     sticker: "/images/experiences/cookie.png",
   },
   {
+    id: "lebron",
+    title: "LeBron Alarm",
+    context: "Club Project",
+    badge: "1st Place",
+    blurb: "Social alarm app: make three basketball shots to dismiss.",
+    description: "a social alarm app built in react native for usc scope, a computer science organization at usc, where you can set alarms for yourself or send them to friends. instead of hitting snooze, you have to make three basketball shots to dismiss the alarm, and you can even chat with lebron james, bronny james, and luka dončić. our project won 1st place!",
+    image: "/images/projects/lebron-app.png",
+    imageAlt: "LeBron Alarm app screenshot",
+    tags: ["React Native", "JavaScript", "Firebase"],
+    links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/LebronAlarmApp" }],
+    color: "#e2dcf3",
+    sign: { src: "/images/projects/lebron-alarm.png", alt: "LeBron Alarm sign" },
+    sticker: "/images/projects/eight-ball.png",
+  },
+  {
+    id: "cp3ai",
+    title: "CP3AI",
+    context: "Viterbi Makers",
+    blurb: "Automated cup pong table with computer vision, software, and robotics.",
+    description: "an automated cup pong system that integrates computer vision, software, and robotics to manage and track a game of cup pong in real time, running on a qualcomm-sponsored arduino uno q. i'm in charge of the software, including the ios app (swiftui, firebase, and google sign-in) that lets players choose cup rearrangements and see the game status live, a python game engine that uses a* path planning to move cups without collisions, and a websocket server connecting the app, computer vision, and gantry.",
+    video: "/images/projects/cup-pong.mp4",
+    imageAlt: "CP3AI motion viewer moving hit cups off the table",
+    tags: ["Python", "Swift", "SwiftUI", "Firebase", "WebSockets", "OpenCV", "Arduino UNO Q"],
+    links: [
+      { label: "Slides", href: "https://canva.link/jyrp7eiecka298d" },
+      { label: "GitHub", href: "https://github.com/uscmakers/CP3AI" },
+    ],
+    icon: "/images/projects/cp3ai.png",
+    color: "#d3ece6",
+    sign: { src: "/images/projects/cp3ai-sign.png", alt: "CP3AI sign" },
+    peek: { src: "/images/projects/shot-detected.png", alt: "Computer vision highlighting the cup a ball landed in", caption: "shot detected!", ratio: "656 / 514" },
+  },
+  {
     id: "website",
     title: "This website",
-    kind: "web",
+    context: "Personal Project",
     blurb: "This portfolio: a digital scrapbook of my work.",
-    description:
-      "Inspired by the cute corkboard aesthetic on Pinterest, I wanted to create a portfolio that feels warm and personal while showcasing the projects and experiences I've worked on over the past few years. I hope this gives everyone a glimpse into not only what I've built, but also who I am as both an engineer and a person :)",
+    description: "inspired by the cute corkboard aesthetic on pinterest, i wanted to create a personal website that feels warm, playful, and uniquely me. built with next.js and typescript, this digital scrapbook is meant to give a glimpse into who i am and the things i build :)",
     image: "/images/aboutMe/header.jpg",
     imageAlt: "\"Hannah Lee\" spelled in cut-out letters",
     tags: ["Next.js", "TypeScript", "HTML", "CSS"],
     links: [
       { label: "GitHub", href: "https://github.com/hannahlee4786/HannahLee" },
       { label: "Inspiration", href: "https://www.pinterest.com/pin/424534702396786353/" },
-    ],
-    highlights: [
-      "A digital scrapbook: draggable photos, stickers, and hand-made letters",
-      "Next.js, TypeScript and plain CSS, with no animation libraries",
     ],
     color: "#efe4d2",
     sign: { src: "/images/projects/this-website-sign.png", alt: "This Website sign" },
