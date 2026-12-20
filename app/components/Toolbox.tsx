@@ -12,10 +12,13 @@ export function Toolbox() {
       <ul className="stamps">
         {stamps.map((s, i) => (
           <li key={s.label} className="stamp-item" style={{ "--i": i } as React.CSSProperties}>
-            <span className="stamp-img">
-              <Image src={s.src} alt="" fill sizes="80px" />
-            </span>
-            <span className="stamp-label type">{s.label}</span>
+            <a className="stamp-link" href={s.docs} target="_blank" rel="noopener noreferrer">
+              <span className="stamp-img">
+                <Image src={s.src} alt="" fill sizes="80px" />
+              </span>
+              <span className="stamp-label type">{s.label}</span>
+              <span className="sr-only"> documentation (opens in new tab)</span>
+            </a>
           </li>
         ))}
       </ul>

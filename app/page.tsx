@@ -7,7 +7,6 @@ import { Experience } from "./components/Experience";
 import { CapLinks, Hero } from "./components/Hero";
 import { Nav, NextUp } from "./components/Nav";
 import { Projects } from "./components/Projects";
-import { ResumeDialog } from "./components/Resume";
 import { Toolbox } from "./components/Toolbox";
 import { Reveal } from "./components/Reveal";
 
@@ -20,11 +19,11 @@ export default function Home() {
       <Nav />
       <main id="top">
         <Hero />
-        <NextUp label="about me" href="#about" plain />
+        <NextUp label="about me" href="#about" />
         <About />
         <NextUp label="experience" href="#experience" />
         <Experience />
-        <NextUp label="projects" href="#work" plain />
+        <NextUp label="projects" href="#work" />
         <Projects />
         <Toolbox />
 
@@ -47,11 +46,10 @@ export default function Home() {
 
       <footer className="footer type" id="page-end">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>built with next.js, typescript &amp; a lot of stickers</span>
+        <span>built with a lot of stickers :)</span>
       </footer>
 
       <Companion />
-      <ResumeDialog />
     </>
   );
 }

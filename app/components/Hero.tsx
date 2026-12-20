@@ -3,7 +3,6 @@ import { letterSets, profile } from "../data";
 import { Arrow, Scribble, Tape } from "./Doodles";
 import { Draggable } from "./Draggable";
 import { Letters } from "./Letters";
-import { ResumeButton } from "./Resume";
 
 /** Bottle-cap links (the caps are from the original site). */
 export function CapLinks() {
@@ -28,14 +27,6 @@ export function CapLinks() {
           <Image src="/images/aboutMe/gmail.png" alt="" width={56} height={56} />
           <span>email</span>
         </a>
-      </li>
-      <li>
-        <ResumeButton className="cap cap-file">
-          <span className="file-glyph" aria-hidden="true">
-            <span>PDF</span>
-          </span>
-          <span>resume</span>
-        </ResumeButton>
       </li>
     </ul>
   );

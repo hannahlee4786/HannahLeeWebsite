@@ -1,11 +1,10 @@
 import Image from "next/image";
 import bow from "../icon.png";
-import { ResumeButton } from "./Resume";
 
 const LINKS = [
   { href: "#about", label: "about" },
   { href: "#experience", label: "experience" },
-  { href: "#work", label: "work" },
+  { href: "#work", label: "projects" },
   { href: "#contact", label: "contact" },
 ];
 
@@ -25,22 +24,19 @@ export function Nav() {
               <a href={l.href}>{l.label}</a>
             </li>
           ))}
-          <li>
-            <ResumeButton className="nav-resume">resume</ResumeButton>
-          </li>
         </ul>
       </nav>
     </header>
   );
 }
 
-/** Stitched divider between sections with a handwritten "next up" note (omit the prefix with `plain`). */
-export function NextUp({ label, href, plain = false }: { label: string; href: string; plain?: boolean }) {
+/** Stitched divider between sections with a handwritten label for the next one. */
+export function NextUp({ label, href }: { label: string; href: string }) {
   return (
     <div className="next-up" aria-hidden="true">
       <span className="stitch" />
       <a href={href} className="hand" tabIndex={-1}>
-        {plain ? "" : "next up: "}{label} ↓
+        {label} ↓
       </a>
       <span className="stitch" />
     </div>

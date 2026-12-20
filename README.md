@@ -6,11 +6,10 @@ A personal portfolio built with Next.js, designed as an interactive digital scra
 
 ## Features
 
-- **✂️ Hero**: my name in hand-made ransom-note letters (hover to lift them, click to flip them), plus a draggable polaroid, a sticky note and stickers, and quick links to GitHub, LinkedIn, email and my résumé.
+- **✂️ Hero**: my name in hand-made ransom-note letters (hover to lift them, click to flip them), plus a draggable polaroid, a sticky note and stickers, and quick links to GitHub, LinkedIn and email.
 - **🧸 Projects**: an editorial layout where every project has its own paper color, title sign and sticker. Hover a project to pull out a second photo. Each one lists key contributions and tech, plus a "read the full story" file you can expand.
 - **📝 About me**: my story on lined paper, a pile of draggable polaroids, expandable `.txt` files (`currently.txt`, `interests.txt`…), and a sticker sheet you can peel, rearrange and reset.
 - **🎟️ Experience**: dates on ticket stubs, scannable bullet points, my Viterbi Makers projects, and a "toolbox" of wax-seal tech stamps.
-- **📄 Résumé**: a printable résumé sheet built from the same data. Set `profile.resumePdf` in `app/data.ts` to add a PDF download.
 - **🐶 Easter egg**: say hi to Lenny the puppy in the corner.
 - **♿ Accessible and responsive**: works on desktop, tablet and phone, with keyboard support and reduced-motion support. Dragging is a mouse-only bonus, so nothing important depends on it.
 

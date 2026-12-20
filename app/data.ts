@@ -9,7 +9,7 @@ export const profile = {
   tagline: "CS @ USC · Psychology minor · Bay Area",
   intro:
     "I'm an undergraduate at the University of Southern California studying Computer Science with a minor in Psychology. I like building software that feels intuitive and genuinely improves people's lives, from mobile apps to full-stack web platforms.",
-  email: "hlee4786@usc.edu",
+  email: "hannahsooyeon@gmail.com",
   github: "https://github.com/hannahlee4786",
   linkedin: "https://www.linkedin.com/in/hannah-lee1107",
   headshot: "/images/aboutMe/headshot.jpg",
@@ -19,11 +19,6 @@ export const profile = {
     detail: "Computer Science, Minor in Psychology",
     logo: "/images/aboutMe/usc-logo.png",
   },
-  /**
-   * Optional: drop a PDF into /public (e.g. /public/resume.pdf) and set the path here.
-   * The Resume window then shows "Open PDF" / "Download" buttons.
-   */
-  resumePdf: undefined as string | undefined,
 };
 
 export const story = [
@@ -78,27 +73,28 @@ export const notes: { file: string; text: string }[] = [
   },
 ];
 
-/** Wax-seal stamps for the tech stack (assets from the original site). */
-export const stamps: { label: string; src: string }[] = [
-  { label: "Swift", src: "/images/experiences/swift-wax.png" },
-  { label: "SwiftUI", src: "/images/experiences/swiftui-wax.png" },
-  { label: "TypeScript", src: "/images/experiences/typescript-wax.png" },
-  { label: "JavaScript", src: "/images/projects/javascript-wax.png" },
-  { label: "Python", src: "/images/projects/python.png" },
-  { label: "Java", src: "/images/projects/java-wax.png" },
-  { label: "React Native", src: "/images/experiences/react-native.png" },
-  { label: "Next.js", src: "/images/projects/nextjs.png" },
-  { label: "Spring Boot", src: "/images/projects/springboot-wax.png" },
-  { label: "Firebase", src: "/images/experiences/firebase.png" },
-  { label: "MongoDB", src: "/images/projects/mongodb.png" },
-  { label: "SQL", src: "/images/projects/sql-wax.png" },
-  { label: "MySQL", src: "/images/projects/mysql.png" },
-  { label: "AWS", src: "/images/experiences/aws-wax.png" },
-  { label: "HTML", src: "/images/projects/html.png" },
-  { label: "CSS", src: "/images/projects/css.png" },
-  { label: "JUnit", src: "/images/projects/junit-wax.png" },
-  { label: "Jest", src: "/images/projects/jest-wax.png" },
-  { label: "Cucumber", src: "/images/projects/cucumber-wax.png" },
+/** Wax-seal stamps for the tech stack; each links to that technology's documentation. */
+export const stamps: { label: string; src: string; docs: string }[] = [
+  { label: "Swift", src: "/images/experiences/swift-wax.png", docs: "https://www.swift.org/documentation/" },
+  { label: "SwiftUI", src: "/images/experiences/swiftui-wax.png", docs: "https://developer.apple.com/documentation/swiftui" },
+  { label: "TypeScript", src: "/images/experiences/typescript-wax.png", docs: "https://www.typescriptlang.org/docs/" },
+  { label: "JavaScript", src: "/images/projects/javascript-wax.png", docs: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+  { label: "Python", src: "/images/projects/python.png", docs: "https://docs.python.org/3/" },
+  { label: "C++", src: "/images/projects/c-plus-plus-wax.png", docs: "https://en.cppreference.com/w/" },
+  { label: "Java", src: "/images/projects/java-wax.png", docs: "https://docs.oracle.com/en/java/" },
+  { label: "React Native", src: "/images/experiences/react-native.png", docs: "https://reactnative.dev/docs/getting-started" },
+  { label: "Next.js", src: "/images/projects/nextjs.png", docs: "https://nextjs.org/docs" },
+  { label: "Spring Boot", src: "/images/projects/springboot-wax.png", docs: "https://docs.spring.io/spring-boot/" },
+  { label: "Firebase", src: "/images/experiences/firebase.png", docs: "https://firebase.google.com/docs" },
+  { label: "MongoDB", src: "/images/projects/mongodb.png", docs: "https://www.mongodb.com/docs/" },
+  { label: "SQL", src: "/images/projects/sql-wax.png", docs: "https://www.w3schools.com/sql/" },
+  { label: "MySQL", src: "/images/projects/mysql.png", docs: "https://dev.mysql.com/doc/" },
+  { label: "AWS", src: "/images/experiences/aws-wax.png", docs: "https://docs.aws.amazon.com/" },
+  { label: "HTML", src: "/images/projects/html.png", docs: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+  { label: "CSS", src: "/images/projects/css.png", docs: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  { label: "JUnit", src: "/images/projects/junit-wax.png", docs: "https://junit.org/" },
+  { label: "Jest", src: "/images/projects/jest-wax.png", docs: "https://jestjs.io/docs/getting-started" },
+  { label: "Cucumber", src: "/images/projects/cucumber-wax.png", docs: "https://cucumber.io/docs/" },
 ];
 
 /** Hand-made letters from the original site, used as headings. [file, width, height] */
@@ -124,22 +120,15 @@ export const letterSets = {
   ]),
 };
 
-export const stack: { label: string; items: string[] }[] = [
-  { label: "Languages", items: ["Swift", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS"] },
-  { label: "Frameworks", items: ["SwiftUI", "React Native", "Next.js", "Spring Boot"] },
-  { label: "Data & Cloud", items: ["Firebase", "MongoDB", "MySQL", "AWS"] },
-  { label: "Testing", items: ["JUnit", "Jest", "Selenium", "Cucumber"] },
-];
-
 export type SubProject = {
   name: string;
   dates: string;
   paragraphs: string[];
   image?: string;
   imageAlt?: string;
-  caption?: string;
+  /** CSS aspect-ratio for the photo (keeps it uncropped); defaults to 4 / 5. */
+  imageRatio?: string;
   links: Link[];
-  tags: string[];
 };
 
 export type Experience = {
@@ -159,8 +148,8 @@ export type Experience = {
   /** Extra polaroid shown beside the main photo. */
   polaroid?: { src: string; alt: string; caption: string };
   projects: SubProject[];
-  /** Condensed bullet points (from the paragraphs above) for the Résumé window. */
-  resume: string[];
+  /** Bullet points shown on the experience card. */
+  bullets: string[];
   tags: string[];
 };
 
@@ -179,7 +168,7 @@ export const experience: Experience[] = [
       "as a software engineer intern on a five-engineer team, i worked on the backend for the journal and community features. i built the journal service from api design through deployment, giving parents a private place to write and revisit their entries. i also developed the community service, which covers posts, comments, messaging, and reporting, and checks that a user has an active subscription before letting them in.",
     ],
     projects: [],
-    resume: [
+    bullets: [
       "built and deployed a serverless journal microservice in typescript on aws lambda, api gateway, and dynamodb, with five rest endpoints for creating, reading, updating, and deleting entries",
       "secured the journal api with amazon cognito jwt authentication, so parents can only access their own entries",
       "developed a subscription-gated community microservice for posts, comments, and messaging, using a single-table dynamodb design and amazon ses email alerts for reported posts",
@@ -211,8 +200,9 @@ export const experience: Experience[] = [
           "My first project, Dance Cam, was an interactive iOS application that combined computer vision with robotics to create a fun, real-time dance experience. I developed the app in Swift and SwiftUI using MediaPipe Pose Landmarker and AVCam, implementing features such as a countdown timer before recording, support for uploading and playing custom music during recordings, and configurable multi-person pose tracking.",
           "I also collaborated with my team to integrate the application with a Raspberry Pi-controlled robot, enabling synchronized, low-latency interactions between the mobile app and hardware. Working on Dance Cam introduced me to the challenges of building responsive, real-time applications while showing me how software and robotics can come together to create engaging user experiences.",
         ],
-        image: "/images/experiences/dance-cam-app.png",
-        imageAlt: "Dance Cam app screenshot",
+        image: "/images/projects/dance-cam-icon.jpg",
+        imageAlt: "Dance Cam app icon",
+        imageRatio: "1431 / 1343",
         links: [
           { label: "GitHub", href: "https://github.com/uscmakers/DanceCam" },
           {
@@ -220,7 +210,6 @@ export const experience: Experience[] = [
             href: "https://docs.google.com/presentation/d/1t-3-cZh6xX9y0qW-H7oV3bZbj8hSNAJys3l-452tSAM/edit?usp=sharing",
           },
         ],
-        tags: ["Swift", "SwiftUI", "MediaPipe", "Raspberry Pi"],
       },
       {
         name: "FIFO",
@@ -231,15 +220,26 @@ export const experience: Experience[] = [
         ],
         image: "/images/experiences/fifo-fridge.jpg",
         imageAlt: "FIFO smart fridge setup",
-        caption: "fifo fridge",
+        imageRatio: "1179 / 1755",
         links: [
           { label: "GitHub", href: "https://github.com/uscmakers/FIFO" },
           { label: "Slides", href: "https://canva.link/6uc5mvtc7360lgo" },
         ],
-        tags: ["React Native", "TypeScript", "Firebase", "Unity"],
+      },
+      {
+        name: "CP3AI",
+        dates: "Sept 2026 – present",
+        paragraphs: [],
+        image: "/images/projects/cp3ai.png",
+        imageAlt: "CP3AI app icon",
+        imageRatio: "1 / 1",
+        links: [
+          { label: "GitHub", href: "https://github.com/uscmakers/CP3AI" },
+          { label: "Slides", href: "https://canva.link/jyrp7eiecka298d" },
+        ],
       },
     ],
-    resume: [
+    bullets: [
       "project manager and software engineer to build multidisciplinary projects from concept to completion",
       "CP3AI - automated cup pong system (sept 2026 – present): building the software for an automated cup pong table: a swiftui app with firebase and google sign-in, a python game engine with a* path planning for collision-free cup movement, and a websocket server connecting the app, computer vision, and gantry",
       "FIFO - smart fridge system (sept 2025 – may 2026): built features for a react native fridge inventory app, including firebase authentication, a barcode scanner that saves items to firestore, deep linking into a unity streak game, and a websocket connection over ngrok that removes items detected by the ml pipeline",
@@ -255,7 +255,6 @@ export type Project = {
   context?: string;
   badge?: string;
   dates?: string;
-  blurb: string;
   /** Short 2–3 sentence description shown on the project card. */
   description: string;
   icon?: string;
@@ -285,7 +284,6 @@ export const projects: Project[] = [
     title: "MindLog",
     context: "AthenaHacks",
     badge: "MLH Best Use of MongoDB",
-    blurb: "AI-powered wellness journal with contactless biometric stress sensing.",
     description: "an ai-powered wellness journal built at athenahacks that pairs contactless biometric stress sensing with personalized daily reflections. an ios helper app uses presage to capture stress data from the phone's camera, and ngrok tunnels that data to our next.js web app, where gemini turns voice or text entries into summaries, affirmations, gratitude lists, and music recommendations while tracking stress trends over time. our team won mlh best use of mongodb!",
     image: "/images/projects/mindlog-journal.png",
     imageAlt: "MindLog journal page",
@@ -305,7 +303,6 @@ export const projects: Project[] = [
     id: "dancecam",
     title: "Dance Cam",
     context: "Viterbi Makers",
-    blurb: "iOS app pairing real-time pose tracking with a Raspberry Pi robot.",
     description: "an ios app for usc viterbi makers that pairs real-time computer vision with a raspberry pi-controlled robot that follows dancers as it films. i built the app in swift and swiftui with mediapipe pose tracking, recording countdowns, and custom music uploads, and helped sync it with the robot for low-latency interaction.",
     icon: "/images/projects/dance-cam-icon.jpg",
     image: "/images/experiences/dance-cam-app.png",
@@ -322,7 +319,6 @@ export const projects: Project[] = [
     id: "esports",
     title: "eSports Gameplay Tracker",
     context: "Group Project",
-    blurb: "Computer vision pipeline for player, field, and camera tracking in football gameplay.",
     description: "a computer vision pipeline that uses opencv to analyze nfl blitz 2000 gameplay through player, field, and camera tracking, built for a usc professor who set the requirements and gave us feedback along the way. i built the field tracking, which maps each frame onto a top-down field so player positions can be measured in yards, and helped make the player tracking more robust so each player keeps the right id across a clip.",
     image: "/images/projects/full-pipeline.png",
     imageAlt: "Full tracking pipeline: top-down field map, tracked players, and 3D camera view",
@@ -338,7 +334,6 @@ export const projects: Project[] = [
     id: "fifo",
     title: "FIFO",
     context: "Viterbi Makers",
-    blurb: "Smart grocery inventory to reduce food waste.",
     description: "a smart fridge inventory system for usc viterbi makers that helps people keep track of groceries and reduce food waste. i built features for the react native app, including firebase authentication, a barcode scanner that saves items to firestore, and deep linking into a unity streak game. i also connected the app to our ml pipeline so items added to or removed from the fridge sync in real time.",
     icon: "/images/projects/fifo-app-icon.png",
     image: "/images/experiences/fifo-fridge.jpg",
@@ -348,18 +343,18 @@ export const projects: Project[] = [
     color: "#f7d3df",
     sign: { src: "/images/projects/fifo-sign.png", alt: "FIFO sign" },
     peek: { src: "/images/projects/fifo-presentation.jpg", alt: "The FIFO team presenting their project on stage", caption: "showcase!!" },
-    sticker: "/images/projects/hippo.png",
+    sticker: "/images/experiences/capybara.png",
   },
   {
     id: "moodify",
     title: "Moodify",
     context: "Personal Project",
-    blurb: "Post a daily song with a caption and mood.",
     description: "a full-stack ios app where users post a daily song along with a caption and mood, request song recommendations based on how they're feeling, and send song recommendations to their friends. built with swift, swiftui, firebase, and spotify's web api, it features spotify sign-in, music search, and real-time cloud data storage.",
     image: "/images/projects/moodify-search.png",
     imageAlt: "Moodify search screen",
     tags: ["Swift", "SwiftUI", "Firebase", "Spotify API"],
     links: [{ label: "GitHub", href: "https://github.com/hannahlee4786/Moodify" }],
+    icon: "/images/projects/moodify-app-icon.jpg",
     color: "#f8dccb",
     sign: { src: "/images/projects/moodify-sign.png", alt: "Moodify sign" },
     peek: { src: "/images/projects/moodify-login.jpg", alt: "Moodify login page", caption: "login page!", ratio: "1178 / 927" },
@@ -369,7 +364,6 @@ export const projects: Project[] = [
     id: "mealshare",
     title: "MealShare",
     context: "Group Project",
-    blurb: "Plan meals with friends: recipes, events, allergen-aware planning.",
     description: "a full-stack web app built for a software engineering course that makes planning meals with friends easier. users can search for recipes, save favorites, generate shopping lists, and create allergen-aware events with invitations, all backed by secure authentication and extensive unit and acceptance testing.",
     image: "/images/projects/mealshare-mymeals.png",
     imageAlt: "MealShare My Meals screen",
@@ -378,14 +372,13 @@ export const projects: Project[] = [
     color: "#dbe8cf",
     sign: { src: "/images/projects/mealshare-sign.png", alt: "MealShare sign" },
     peek: { src: "/images/projects/mealshare-login.png", alt: "MealShare login page", caption: "login page" },
-    sticker: "/images/experiences/cookie.png",
+    sticker: "/images/projects/hippo.png",
   },
   {
     id: "lebron",
     title: "LeBron Alarm",
     context: "Club Project",
     badge: "1st Place",
-    blurb: "Social alarm app: make three basketball shots to dismiss.",
     description: "a social alarm app built in react native for usc scope, a computer science organization at usc, where you can set alarms for yourself or send them to friends. instead of hitting snooze, you have to make three basketball shots to dismiss the alarm, and you can even chat with lebron james, bronny james, and luka dončić. our project won 1st place!",
     image: "/images/projects/lebron-app.png",
     imageAlt: "LeBron Alarm app screenshot",
@@ -399,7 +392,6 @@ export const projects: Project[] = [
     id: "cp3ai",
     title: "CP3AI",
     context: "Viterbi Makers",
-    blurb: "Automated cup pong table with computer vision, software, and robotics.",
     description: "an automated cup pong system that integrates computer vision, software, and robotics to manage and track a game of cup pong in real time, running on a qualcomm-sponsored arduino uno q. i'm in charge of the software, including the ios app (swiftui, firebase, and google sign-in) that lets players choose cup rearrangements and see the game status live, a python game engine that uses a* path planning to move cups without collisions, and a websocket server connecting the app, computer vision, and gantry.",
     video: "/images/projects/cup-pong.mp4",
     imageAlt: "CP3AI motion viewer moving hit cups off the table",
@@ -417,7 +409,6 @@ export const projects: Project[] = [
     id: "website",
     title: "This website",
     context: "Personal Project",
-    blurb: "This portfolio: a digital scrapbook of my work.",
     description: "inspired by the cute corkboard aesthetic on pinterest, i wanted to create a personal website that feels warm, playful, and uniquely me. built with next.js and typescript, this digital scrapbook is meant to give a glimpse into who i am and the things i build :)",
     image: "/images/aboutMe/header.jpg",
     imageAlt: "\"Hannah Lee\" spelled in cut-out letters",

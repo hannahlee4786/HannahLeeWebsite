@@ -42,7 +42,7 @@ export function Experience() {
                 <span className="sr-only">(opens in new tab)</span>
               </a>
               <ul className="job-points">
-                {e.resume.map((b) => (
+                {e.bullets.map((b) => (
                   <li key={b.slice(0, 24)}>{b}</li>
                 ))}
               </ul>
@@ -88,22 +88,18 @@ export function Experience() {
                   {e.projects.map((sp) => (
                     <article key={sp.name} className="sub" aria-labelledby={`sub-${sp.name}`}>
                       {sp.image && (
-                        <figure className="polaroid sub-photo">
-                          <span className="polaroid-img">
-                            <Image src={sp.image} alt={sp.imageAlt ?? sp.name} fill sizes="160px" />
-                          </span>
-                          {sp.caption && <figcaption className="polaroid-caption hand">{sp.caption}</figcaption>}
-                        </figure>
+                        <span className="sub-photo" style={sp.imageRatio ? { aspectRatio: sp.imageRatio } : undefined}>
+                          <Image src={sp.image} alt={sp.imageAlt ?? sp.name} fill sizes="160px" />
+                        </span>
                       )}
                       <div>
                         <h4 id={`sub-${sp.name}`}>
                           {sp.name} <span className="type muted">{sp.dates}</span>
                         </h4>
-                        <p className="type sub-tags">{sp.tags.join(" · ")}</p>
                         <p className="sub-links">
                           {projects.some((p) => p.title === sp.name) && (
                             <a className="ink-link" href={`#project-${projects.find((p) => p.title === sp.name)!.id}`}>
-                              the full story ↓
+                              view project ↓
                             </a>
                           )}
                           {sp.links.map((l) => (
